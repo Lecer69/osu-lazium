@@ -1,0 +1,87 @@
+# osu-lazium configuration
+# Sourced by the launcher before every osu!lazer start.
+# Every variable assigned here is automatically exported to the game.
+# Uncomment a line to enable it.
+
+# --- Environment variables (enabled by default) ----------------------
+
+# SDL video backend. "wayland" forces native Wayland; set to "x11" to force XWayland if you hit issues.
+SDL_VIDEODRIVER=wayland
+
+# Use double buffering in SDL instead of triple buffering (lower latency, may tear).
+SDL_VIDEO_DOUBLE_BUFFER=1
+
+# BASS audio device update period. Negative = number of samples (e.g. -128 = 128 samples),
+# positive = milliseconds. Lower values reduce audio latency; experimental, may cause crackling.
+OSU_TEMP_TESTING_BASS_CONFIG_DEV_PERIOD=-128
+
+# Use the SDL3 backend. Set to 0 to fall back to SDL2 if you encounter issues.
+OSU_SDL3=1
+
+# --- More osu! environment variables (ppy/osu & osu-framework) -------
+# All commented out by default.
+
+# Point GLVND at a specific EGL vendor library. Needed on NixOS with Nvidia
+# (the driver lives in /run/opengl-driver); leave commented on standard distros.
+# __EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/10_nvidia.json
+
+# Enable osu!lazer's local WebSocket server (default: off). Used by external tools/overlays.
+# OSU_WEBSOCKET_SERVER=1
+
+# Port of the local WebSocket server (default: 49727).
+# OSU_WEBSOCKET_SERVER_PORT=49727
+
+# Disable Sentry error/crash reporting.
+# OSU_DISABLE_ERROR_REPORTING=1
+
+# Treat the install as package-managed: show update notifications instead of using
+# osu!lazer's built-in updater. Do not enable for normal osu-lazium installs.
+# OSU_EXTERNAL_UPDATE_PROVIDER=1
+
+# Release stream used for update checks when package-managed: lazer or tachyon.
+# OSU_EXTERNAL_UPDATE_STREAM=lazer
+
+# Path to an osu!(stable) install; used by the tournament client to find stable IPC files.
+# OSU_STABLE_PATH="/path/to/osu!"
+
+# Force a graphics renderer: veldrid (default), deferred, or gl (legacy OpenGL).
+# Overrides the in-game setting and does not fall back on failure.
+# OSU_GRAPHICS_RENDERER=veldrid
+
+# Force the graphics surface type: OpenGL or Vulkan (Metal/Direct3D11 on other platforms).
+# Setting this or OSU_GRAPHICS_RENDERER bypasses automatic renderer selection.
+# OSU_GRAPHICS_SURFACE=OpenGL
+
+# Disable shader storage buffer objects (SSBOs); workaround for broken drivers.
+# OSU_GRAPHICS_NO_SSBO=1
+
+# Number of vertex buffers used by the Veldrid renderer (default: 3).
+# OSU_GRAPHICS_VBO_COUNT=3
+
+# Veldrid staging buffer implementation: 0 = managed, 1 = persistent, 2 = deferred.
+# OSU_GRAPHICS_STAGING_BUFFER_TYPE=0
+
+# Write the deferred renderer's render event log to this file (debugging).
+# DEFERRED_RENDERER_EVENTS_OUTPUT="/tmp/deferred-renderer-events.txt"
+
+# Allow insecure http:// requests instead of upgrading to https:// (debug builds only).
+# OSU_INSECURE_REQUESTS=1
+
+# Execution mode for headless/test hosts: SingleThread or MultiThreaded.
+# OSU_EXECUTION_MODE=MultiThreaded
+
+# Add a touch receptor in the bottom-right corner that toggles the frame statistics display.
+# OSU_FRAME_STATISTICS_VIA_TOUCH=1
+
+# --- Pre-command -----------------------------------------------------
+# Command(s) prepended to the launch, e.g. gamemoderun, mangohud, gamescope.
+# Split on spaces (no shell quoting).
+# Examples:
+# PRE_CMD="gamemoderun"
+# PRE_CMD="gamemoderun mangohud"
+PRE_CMD=""
+
+# --- Extra arguments -------------------------------------------------
+# Arguments always passed to the osu!lazer AppImage.
+# Example: EXTRA_ARGS=( "--debug" )
+EXTRA_ARGS=()

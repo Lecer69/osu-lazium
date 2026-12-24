@@ -1,0 +1,38 @@
+# osu-lazium
+
+Install and manage [osu!(lazer)](https://github.com/ppy/osu) on Linux.
+Bash script inspired by [osu-winello](https://github.com/NelloKudo/osu-winello).
+
+## Usage
+
+```bash
+git clone https://github.com/Lecer69/osu-lazium.git
+cd osu-lazium
+./osu-lazium.sh --install
+```
+
+| Option | Description |
+| --- | --- |
+| `--install` | Install osu!lazer (choose Lazer or Tachyon), desktop entries and the `osu-lazium` command |
+| `--info` | Show install status and paths |
+| `--edit-config` | Edit launcher config (env vars, pre-commands) |
+| `--update` | Update the osu-lazium script only |
+| `--remove` | Uninstall osu!lazer; beatmaps and data are kept |
+| `--help` | Show help |
+
+## Config
+
+`osu-lazium --edit-config` opens `~/.config/osu-lazium/config`. Defaults are in [`config.default`](config.default).
+
+## Paths
+
+| What | Path |
+| --- | --- |
+| AppImage | `~/.local/share/osu-lazium/osu.AppImage` |
+| Config | `~/.config/osu-lazium/config` |
+| Desktop entries | `/usr/share/applications/osu-lazer.desktop`, `/usr/share/applications/osu-lazer-uri-handler.desktop` |
+| osu! data (kept by `--remove`) | `~/.local/share/osu` |
+
+Requires Linux x86_64, `bash`, `curl` and `sudo` (for desktop entries).
+The AppImage is run in place and never extracted, so osu!lazer's built-in updater keeps working.
+osu!lazer updates itself; `--update` only updates the script.
