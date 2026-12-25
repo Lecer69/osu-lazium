@@ -20,6 +20,8 @@ cd osu-lazium
 | `--remove` | Uninstall osu!lazer; beatmaps and data are kept |
 | `--help` | Show help |
 
+Running `osu-lazium` with no options launches osu!lazer (same launcher as the desktop entry).
+
 ## Config
 
 `osu-lazium --edit-config` opens `~/.config/osu-lazium/config`. Defaults are in [`config.default`](config.default).

@@ -522,6 +522,8 @@ osu-lazium ${LAZIUM_VERSION} - install and manage osu!(lazer) on Linux
 
 Usage: osu-lazium [OPTION]
 
+Running without an option launches osu!lazer with the configured environment.
+
 Options:
   --install        Download osu!lazer (Lazer stable or Tachyon), install the
                    AppImage, desktop entries, URI handler and this command
@@ -571,7 +573,11 @@ case "${1:-}" in
         Help
         ;;
     "")
-        Help
+        if [ -x "$LAUNCHER" ]; then
+            exec "$LAUNCHER"
+        fi
+        Error "osu!lazer is not installed ($LAUNCHER not found). Run: osu-lazium --install"
+        exit 1
         ;;
     *)
         Error "Unknown argument: $1"
