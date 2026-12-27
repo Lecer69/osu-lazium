@@ -17,7 +17,7 @@ cd osu-lazium
 | `--info` | Show install status and paths |
 | `--edit-config` | Edit launcher config (env vars, pre-commands) |
 | `--update` | Update the osu-lazium script only |
-| `--lazer-but-fast` | Download [lazer-but-fast](https://github.com/shavitush/lazer-but-fast) on first run and launch it; checks GitHub for updates before every launch and asks whether to update |
+| `--lazer-but-fast` | Download [lazer-but-fast](https://github.com/shavitush/lazer-but-fast) Install on first run and launch lazer-but-fast (unofficial performance build by shavitush). |
 | `--remove` | Uninstall osu!lazer and lazer-but-fast; beatmaps and data are kept |
 | `--help` | Show help |
 
